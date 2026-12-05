@@ -1,0 +1,116 @@
+{
+  "answer": "docs/indexes: список каталога в предоставленных фрагментах отсутствует. docs/indexes/11.3-multicolumn.md, строки 1-60:\nSource URL: https://www.postgresql.org/docs/17/indexes-multicolumn.html\nDownloaded: 2026-12-04\n\n\n| 11\\.3\\.  Multicolumn Indexes | | | | |\n| --- | --- | --- | --- | --- |\n| [Prev](indexes-types.html \"11.2.  Index Types\") | [Up](indexes.html \"Chapter 11\\.  Indexes\") | Chapter 11\\.  Indexes | [Home](index.html \"PostgreSQL 17.12 Documentation\") | [Next](indexes-ordering.html \"11.4.  Indexes and ORDER BY\") |\n\n\n\n---\n\n## 11\\.3\\.  Multicolumn Indexes [#](#INDEXES-MULTICOLUMN)\n\n\nAn index can be defined on more than one column of a table. For example, if you have a table of this form:\n\n```sql\n\nCREATE TABLE test2 (\n  major int,\n  minor int,\n  name varchar\n);\n\n```\n\n(say, you keep your `/dev` directory in a database...) and you frequently issue queries like:\n\n```sql\n\nSELECT name FROM test2 WHERE major = constant AND minor = constant;\n\n```\n\nthen it might be appropriate to define an index on the columns `major` and `minor` together, e.g.:\n\n```sql\n\nCREATE INDEX test2_mm_idx ON test2 (major, minor);\n\n```\n\nCurrently, only the B\\-tree, GiST, GIN, and BRIN index types support multiple\\-key\\-column indexes. Whether there can be multiple key columns is independent of whether `INCLUDE` columns can be added to the index. Indexes can have up to 32 columns, including `INCLUDE` columns. (This limit can be altered when building PostgreSQL; see the file `pg_config_manual.h`.)\n\n\nA multicolumn B\\-tree index can be used with query conditions that involve any subset of the index's columns, but the index is most efficient when there are constraints on the leading (leftmost) columns. The exact rule is that equality constraints on leading columns, plus any inequality constraints on the first column that does not have an equality constraint, will be used to limit the portion of the index that is scanned. Constraints on columns to the right of these columns are checked in the index, so they save visits to the table proper, but they do not reduce the portion of the index that has to be scanned. For example, given an index on `(a, b, c)` and a query condition `WHERE a = 5 AND b >= 42 AND c < 77`, the index would have to be scanned from the first entry with `a` \\= 5 and `b` \\= 42 up through the last entry with `a` \\= 5\\. Index entries with `c` \\>= 77 would be skipped, but they'd still have to be scanned through. This index could in principle be used for queries that have constraints on `b` and/or `c` with no constraint on `a` — but the entire index would have to be scanned, so in most cases the planner would prefer a sequential table scan over using the index.",
+  "source_ids": [
+    "258187d82a81",
+    "10263af24fce"
+  ],
+  "status": "partial",
+  "validation_ok": true,
+  "empty_retrieval": false,
+  "sources": [
+    {
+      "chunk_id": "258187d82a81",
+      "url": "https://www.postgresql.org/docs/17/indexes-multicolumn.html",
+      "path": "docs/indexes/11.3-multicolumn.md",
+      "start_line": 1,
+      "end_line": 22
+    },
+    {
+      "chunk_id": "10263af24fce",
+      "url": "https://www.postgresql.org/docs/17/indexes-multicolumn.html",
+      "path": "docs/indexes/11.3-multicolumn.md",
+      "start_line": 23,
+      "end_line": 67
+    }
+  ],
+  "used_ids": [
+    "10263af24fce",
+    "258187d82a81"
+  ],
+  "log": [
+    {
+      "step": 0,
+      "tool": "tool_list_dir",
+      "args": {
+        "path": "docs/indexes"
+      },
+      "ids": [],
+      "result": [
+        {
+          "name": "11.1-intro.md",
+          "type": "file"
+        },
+        {
+          "name": "11.10-opclass.md",
+          "type": "file"
+        },
+        {
+          "name": "11.11-collations.md",
+          "type": "file"
+        },
+        {
+          "name": "11.12-examining.md",
+          "type": "file"
+        },
+        {
+          "name": "11.2-types.md",
+          "type": "file"
+        },
+        {
+          "name": "11.3-multicolumn.md",
+          "type": "file"
+        },
+        {
+          "name": "11.4-ordering.md",
+          "type": "file"
+        },
+        {
+          "name": "11.5-bitmap.md",
+          "type": "file"
+        },
+        {
+          "name": "11.6-unique.md",
+          "type": "file"
+        },
+        {
+          "name": "11.7-expressional.md",
+          "type": "file"
+        },
+        {
+          "name": "11.8-partial.md",
+          "type": "file"
+        },
+        {
+          "name": "11.9-index-only.md",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "step": 0,
+      "tool": "tool_read_file",
+      "args": {
+        "path": "docs/indexes/11.3-multicolumn.md",
+        "start": 1,
+        "end": 60
+      },
+      "ids": [
+        "258187d82a81",
+        "10263af24fce"
+      ],
+      "result": [
+        {
+          "path": "docs/indexes/11.3-multicolumn.md",
+          "start": 1,
+          "end": 60,
+          "text": "Source URL: https://www.postgresql.org/docs/17/indexes-multicolumn.html\nDownloaded: 2026-12-04\n\n\n\n\n\n| 11\\.3\\. Multicolumn Indexes | | | | |\n| --- | --- | --- | --- | --- |\n| [Prev](indexes-types.html \"11.2. Index Types\") | [Up](indexes.html \"Chapter 11. Indexes\") | Chapter 11\\. Indexes | [Home](index.html \"PostgreSQL 17.12 Documentation\") | [Next](indexes-ordering.html \"11.4. Indexes and ORDER BY\") |\n\n\n\n\n---\n\n\n\n\n\n\n\n## 11\\.3\\. Multicolumn Indexes [\\#](#INDEXES-MULTICOLUMN)\n\n\n\n\n\nAn index can be defined on more than one column of a table. For example, if you have a table of this form:\n\n\n\n```sql\n\nCREATE TABLE test2 (\n  major int,\n  minor int,\n  name varchar\n);\n\n```\n\n(say, you keep your `/dev` directory in a database...) and you frequently issue queries like:\n\n\n\n```sql\n\nSELECT name FROM test2 WHERE major = constant AND minor = constant;\n\n```\n\nthen it might be appropriate to define an index on the columns `major` and `minor` together, e.g.:\n\n\n\n```sql\n\nCREATE INDEX test2_mm_idx ON test2 (major, minor);\n"
+        }
+      ]
+    }
+  ],
+  "stop": "model_finished",
+  "elapsed": 62.40630102157593,
+  "steps": 2,
+  "tool_calls": 2,
+  "raw_answer": "\n\n{\n  \"answer\": \"docs/indexes: список каталога в предоставленных фрагментах отсутствует. docs/indexes/11.3-multicolumn.md, строки 1-60:\\nSource URL: https://www.postgresql.org/docs/17/indexes-multicolumn.html\\nDownloaded: 2026-12-04\\n\\n\\n| 11\\\\.3\\\\.  Multicolumn Indexes | | | | |\\n| --- | --- | --- | --- | --- |\\n| [Prev](indexes-types.html \\\"11.2.  Index Types\\\") | [Up](indexes.html \\\"Chapter 11\\\\.  Indexes\\\") | Chapter 11\\\\.  Indexes | [Home](index.html \\\"PostgreSQL 17.12 Documentation\\\") | [Next](indexes-ordering.html \\\"11.4.  Indexes and ORDER BY\\\") |\\n\\n\\n\\n---\\n\\n## 11\\\\.3\\\\.  Multicolumn Indexes [#](#INDEXES-MULTICOLUMN)\\n\\n\\nAn index can be defined on more than one column of a table. For example, if you have a table of this form:\\n\\n```sql\\n\\nCREATE TABLE test2 (\\n  major int,\\n  minor int,\\n  name varchar\\n);\\n\\n```\\n\\n(say, you keep your `/dev` directory in a database...) and you frequently issue queries like:\\n\\n```sql\\n\\nSELECT name FROM test2 WHERE major = constant AND minor = constant;\\n\\n```\\n\\nthen it might be appropriate to define an index on the columns `major` and `minor` together, e.g.:\\n\\n```sql\\n\\nCREATE INDEX test2_mm_idx ON test2 (major, minor);\\n\\n```\\n\\nCurrently, only the B\\\\-tree, GiST, GIN, and BRIN index types support multiple\\\\-key\\\\-column indexes. Whether there can be multiple key columns is independent of whether `INCLUDE` columns can be added to the index. Indexes can have up to 32 columns, including `INCLUDE` columns. (This limit can be altered when building PostgreSQL; see the file `pg_config_manual.h`.)\\n\\n\\nA multicolumn B\\\\-tree index can be used with query conditions that involve any subset of the index's columns, but the index is most efficient when there are constraints on the leading (leftmost) columns. The exact rule is that equality constraints on leading columns, plus any inequality constraints on the first column that does not have an equality constraint, will be used to limit the portion of the index that is scanned. Constraints on columns to the right of these columns are checked in the index, so they save visits to the table proper, but they do not reduce the portion of the index that has to be scanned. For example, given an index on `(a, b, c)` and a query condition `WHERE a = 5 AND b >= 42 AND c < 77`, the index would have to be scanned from the first entry with `a` \\\\= 5 and `b` \\\\= 42 up through the last entry with `a` \\\\= 5\\\\. Index entries with `c` \\\\>= 77 would be skipped, but they'd still have to be scanned through. This index could in principle be used for queries that have constraints on `b` and/or `c` with no constraint on `a` — but the entire index would have to be scanned, so in most cases the planner would prefer a sequential table scan over using the index.\",\n  \"source_ids\": [\n    \"258187d82a81\",\n    \"10263af24fce\"\n  ],\n  \"status\": \"partial\"\n}"
+}

@@ -1,0 +1,392 @@
+[
+  {
+    "id": "q01",
+    "type": "direct",
+    "question": "Какой тип индекса PostgreSQL создаёт по умолчанию?",
+    "answer": {
+      "answer": "Недостаточно контекста: в предоставленных фрагментах не сказано, какой тип индекса PostgreSQL создаёт по умолчанию; упоминается только, что B-tree-индексы по умолчанию хранят записи в порядке возрастания.",
+      "source_ids": [],
+      "status": "insufficient_context",
+      "validation_ok": true,
+      "empty_retrieval": false,
+      "retrieved_ids": [
+        "f7b95a0e07e5",
+        "06941dcfbb98",
+        "3f0322213be5",
+        "566feda3f056",
+        "10263af24fce"
+      ],
+      "used_ids": [
+        "3f0322213be5",
+        "06941dcfbb98",
+        "f7b95a0e07e5"
+      ],
+      "sources": []
+    },
+    "elapsed": 15.351333856582642
+  },
+  {
+    "id": "q02",
+    "type": "direct",
+    "question": "Поддерживает ли B-tree многоколоночные индексы?",
+    "answer": {
+      "answer": "В предоставленных фрагментах нет прямого подтверждения того, поддерживает ли B-tree многоколоночные индексы: фрагмент 11.3 содержит только заголовок, а описание B-tree не упоминает многоколоночные индексы.",
+      "source_ids": [],
+      "status": "insufficient_context",
+      "validation_ok": true,
+      "empty_retrieval": false,
+      "retrieved_ids": [
+        "bff7ce88db4e",
+        "24db5e2a177a",
+        "258187d82a81",
+        "014e3ce6525f",
+        "6dd81f1b6a29"
+      ],
+      "used_ids": [
+        "014e3ce6525f",
+        "258187d82a81",
+        "24db5e2a177a",
+        "6dd81f1b6a29",
+        "bff7ce88db4e"
+      ],
+      "sources": []
+    },
+    "elapsed": 8.399338960647583
+  },
+  {
+    "id": "q03",
+    "type": "direct",
+    "question": "Что показывает EXPLAIN без ANALYZE?",
+    "answer": {
+      "answer": "EXPLAIN показывает план запроса, который создаёт планировщик PostgreSQL для данного запроса. По умолчанию используется текстовый формат вывода.",
+      "source_ids": [
+        "844606120b49"
+      ],
+      "status": "answered",
+      "validation_ok": true,
+      "empty_retrieval": false,
+      "retrieved_ids": [
+        "844606120b49",
+        "83b2bce3f562",
+        "78e03af3d7a2",
+        "6631a4ac4283",
+        "c08168ea905d"
+      ],
+      "used_ids": [
+        "83b2bce3f562",
+        "844606120b49"
+      ],
+      "sources": [
+        {
+          "chunk_id": "844606120b49",
+          "url": "https://www.postgresql.org/docs/17/using-explain.html",
+          "path": "docs/query-plans/14.1-using-explain.md",
+          "start_line": 23,
+          "end_line": 48
+        }
+      ]
+    },
+    "elapsed": 6.912701845169067
+  },
+  {
+    "id": "q04",
+    "type": "paraphrased",
+    "question": "Когда движок может вернуть результат прямо из индекса и не читать строки таблицы?",
+    "answer": {
+      "answer": "Движок может вернуть результат прямо из индекса без чтения строк таблицы при index-only scan, если тип индекса поддерживает index-only scans (B-tree всегда; GiST и SP-GiST — для некоторых operator classes; GIN не поддерживает) и запрос использует только столбцы, хранящиеся в индексе.",
+      "source_ids": [
+        "f7b95a0e07e5"
+      ],
+      "status": "answered",
+      "validation_ok": true,
+      "empty_retrieval": false,
+      "retrieved_ids": [
+        "a4dd95b3fdab",
+        "f7b95a0e07e5",
+        "abab3ecaebd6",
+        "2befc6982705",
+        "9b45d68cb3cb"
+      ],
+      "used_ids": [
+        "a4dd95b3fdab",
+        "f7b95a0e07e5"
+      ],
+      "sources": [
+        {
+          "chunk_id": "f7b95a0e07e5",
+          "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html",
+          "path": "docs/indexes/11.9-index-only.md",
+          "start_line": 23,
+          "end_line": 38
+        }
+      ]
+    },
+    "elapsed": 6.874823093414307
+  },
+  {
+    "id": "q05",
+    "type": "paraphrased",
+    "question": "Как понять по плану, что PostgreSQL не делает отдельную сортировку для ORDER BY ... LIMIT?",
+    "answer": {
+      "answer": "По плану видно, что отдельной сортировки нет, если в EXPLAIN отсутствует узел Sort и порядок обеспечивается индексом: обычно это Limit, под которым идёт Index Scan (или Index Only Scan), соответствующий ORDER BY. Если в плане есть Sort или Incremental Sort, то сортировочный шаг присутствует; Incremental Sort — не полная обычная сортировка, но это всё же отдельный шаг сортировки.",
+      "source_ids": [
+        "2befc6982705",
+        "3f0322213be5"
+      ],
+      "status": "answered",
+      "validation_ok": true,
+      "empty_retrieval": false,
+      "retrieved_ids": [
+        "2befc6982705",
+        "3f0322213be5",
+        "73597841b228",
+        "0b3d07fd196c",
+        "6165f7ec619d"
+      ],
+      "used_ids": [
+        "3f0322213be5",
+        "2befc6982705"
+      ],
+      "sources": [
+        {
+          "chunk_id": "2befc6982705",
+          "url": "https://www.postgresql.org/docs/17/using-explain.html",
+          "path": "docs/query-plans/14.1-using-explain.md",
+          "start_line": 196,
+          "end_line": 234
+        },
+        {
+          "chunk_id": "3f0322213be5",
+          "url": "https://www.postgresql.org/docs/17/indexes-ordering.html",
+          "path": "docs/indexes/11.4-ordering.md",
+          "start_line": 23,
+          "end_line": 39
+        }
+      ]
+    },
+    "elapsed": 25.94738006591797
+  },
+  {
+    "id": "q06",
+    "type": "paraphrased",
+    "question": "Зачем нужен ANALYZE перед проверкой использования индекса?",
+    "answer": {
+      "answer": "ANALYZE нужен, потому что он собирает статистику о распределении значений в таблице. Эта статистика требуется планировщику для оценки количества строк, которые вернёт запрос, и назначения реалистичных стоимостей возможным планам. Без реальной статистики используются значения по умолчанию, которые почти наверняка неточны, поэтому проверка использования индексов без ANALYZE малоинформативна.",
+      "source_ids": [
+        "06941dcfbb98"
+      ],
+      "status": "answered",
+      "validation_ok": true,
+      "empty_retrieval": false,
+      "retrieved_ids": [
+        "06941dcfbb98",
+        "9b45d68cb3cb",
+        "4b9c9b451fae",
+        "a53cf9b64817",
+        "6631a4ac4283"
+      ],
+      "used_ids": [
+        "9b45d68cb3cb",
+        "06941dcfbb98"
+      ],
+      "sources": [
+        {
+          "chunk_id": "06941dcfbb98",
+          "url": "https://www.postgresql.org/docs/17/indexes-examine.html",
+          "path": "docs/indexes/11.12-examining.md",
+          "start_line": 23,
+          "end_line": 38
+        }
+      ]
+    },
+    "elapsed": 5.795710802078247
+  },
+  {
+    "id": "q07",
+    "type": "multi_source",
+    "question": "Почему многоколоночный B-tree ускоряет WHERE a = ... ORDER BY b LIMIT ... и как это проверить по плану?",
+    "answer": {
+      "answer": "По предоставленным фрагментам B-tree может использоваться для условий сравнения, включая =, и для возврата данных в отсортированном порядке. Поэтому многоколоночный B-tree, если он содержит a и b в нужном порядке, может выполнить WHERE a = ... и сразу дать строки в порядке b, что уменьшает необходимость отдельной сортировки и особенно полезно при LIMIT. Проверить можно по EXPLAIN: в плане ожидается узел индексного сканирования с условием по a, а отдельный Sort-узел должен отсутствовать или быть менее затратным; EXPLAIN ANALYZE дополнительно покажет Sort Method и Memory, если сортировка всё же выполняется. В фрагментах нет прямого описания многоколоночного индекса (a,b) и поведения LIMIT, поэтому подтверждена только часть ответа.",
+      "source_ids": [
+        "bff7ce88db4e",
+        "c08168ea905d",
+        "6631a4ac4283"
+      ],
+      "status": "partial",
+      "validation_ok": true,
+      "empty_retrieval": false,
+      "retrieved_ids": [
+        "bff7ce88db4e",
+        "6631a4ac4283",
+        "c08168ea905d",
+        "7b52be00df53",
+        "78e03af3d7a2"
+      ],
+      "used_ids": [
+        "c08168ea905d",
+        "6631a4ac4283",
+        "bff7ce88db4e"
+      ],
+      "sources": [
+        {
+          "chunk_id": "bff7ce88db4e",
+          "url": "https://www.postgresql.org/docs/17/indexes-types.html",
+          "path": "docs/indexes/11.2-types.md",
+          "start_line": 53,
+          "end_line": 82
+        },
+        {
+          "chunk_id": "c08168ea905d",
+          "url": "https://www.postgresql.org/docs/17/using-explain.html",
+          "path": "docs/query-plans/14.1-using-explain.md",
+          "start_line": 49,
+          "end_line": 80
+        },
+        {
+          "chunk_id": "6631a4ac4283",
+          "url": "https://www.postgresql.org/docs/17/using-explain.html",
+          "path": "docs/query-plans/14.1-using-explain.md",
+          "start_line": 526,
+          "end_line": 558
+        }
+      ]
+    },
+    "elapsed": 15.541081190109253
+  },
+  {
+    "id": "q08",
+    "type": "multi_source",
+    "question": "Как проверить, что индекс реально используется, и какие счётчики смотреть?",
+    "answer": {
+      "answer": "Проверить реальное использование индекса можно двумя способами: для отдельного запроса — с помощью EXPLAIN, а для общей нагрузки — собирать статистику использования индексов на работающем сервере (раздел 27.2). Перед такой проверкой рекомендуется выполнить ANALYZE и использовать реальные данные. Конкретные счётчики в предоставленных фрагментах не указаны.",
+      "source_ids": [
+        "06941dcfbb98"
+      ],
+      "status": "partial",
+      "validation_ok": true,
+      "empty_retrieval": false,
+      "retrieved_ids": [
+        "06941dcfbb98",
+        "af5f5f9986cc",
+        "9b45d68cb3cb",
+        "78e03af3d7a2",
+        "4b9c9b451fae"
+      ],
+      "used_ids": [
+        "9b45d68cb3cb",
+        "af5f5f9986cc",
+        "06941dcfbb98"
+      ],
+      "sources": [
+        {
+          "chunk_id": "06941dcfbb98",
+          "url": "https://www.postgresql.org/docs/17/indexes-examine.html",
+          "path": "docs/indexes/11.12-examining.md",
+          "start_line": 23,
+          "end_line": 38
+        }
+      ]
+    },
+    "elapsed": 9.904744863510132
+  },
+  {
+    "id": "q09",
+    "type": "multi_source",
+    "question": "Когда bitmap scan лучше обычного index scan?",
+    "answer": {
+      "answer": "В предоставленных фрагментах нет информации о том, когда bitmap scan лучше обычного index scan. Фрагменты описывают только index-only scans, covering indexes, expression indexes и partial indexes.",
+      "source_ids": [],
+      "status": "insufficient_context",
+      "validation_ok": true,
+      "empty_retrieval": false,
+      "retrieved_ids": [
+        "9b45d68cb3cb",
+        "4b9c9b451fae",
+        "abab3ecaebd6",
+        "f7b95a0e07e5",
+        "9837279ae564"
+      ],
+      "used_ids": [
+        "4b9c9b451fae",
+        "9b45d68cb3cb"
+      ],
+      "sources": []
+    },
+    "elapsed": 5.134034872055054
+  },
+  {
+    "id": "q10",
+    "type": "no_answer",
+    "question": "Сколько миллисекунд займёт запрос на моём сервере при 100 параллельных пользователях?",
+    "answer": {
+      "answer": "Недостаточно данных: в предоставленных фрагментах нет информации о времени выполнения запроса на вашем сервере и о поведении при 100 параллельных пользователях. Есть только пример времени выполнения конкретного UPDATE в одном сценарии, но он не позволяет сделать прогноз для вашей нагрузки.",
+      "source_ids": [],
+      "status": "insufficient_context",
+      "validation_ok": true,
+      "empty_retrieval": false,
+      "retrieved_ids": [
+        "3d700b93a715",
+        "71cbb19d2b75",
+        "054265fbed95",
+        "83b2bce3f562",
+        "6165f7ec619d"
+      ],
+      "used_ids": [
+        "3d700b93a715",
+        "71cbb19d2b75"
+      ],
+      "sources": []
+    },
+    "elapsed": 6.328404426574707
+  },
+  {
+    "id": "q11",
+    "type": "no_answer",
+    "question": "Сколько места на диске займёт мой индекс после загрузки данных?",
+    "answer": {
+      "answer": "Недостаточно данных: в предоставленных фрагментах нет информации о размере индекса на диске после загрузки данных.",
+      "source_ids": [],
+      "status": "insufficient_context",
+      "validation_ok": true,
+      "empty_retrieval": false,
+      "retrieved_ids": [
+        "3d700b93a715",
+        "054265fbed95",
+        "20755f99b56d",
+        "abab3ecaebd6",
+        "566feda3f056"
+      ],
+      "used_ids": [
+        "3d700b93a715",
+        "054265fbed95"
+      ],
+      "sources": []
+    },
+    "elapsed": 6.3593831062316895
+  },
+  {
+    "id": "q12",
+    "type": "no_answer",
+    "question": "Какой индекс лучше для моей таблицы с 10 млн строк?",
+    "answer": {
+      "answer": "Недостаточно контекста: в предоставленных фрагментах нет данных о схеме таблицы, типе запросов, распределении значений и условиях использования для таблицы с 10 млн строк, чтобы определить, какой индекс лучше.",
+      "source_ids": [],
+      "status": "insufficient_context",
+      "validation_ok": true,
+      "empty_retrieval": false,
+      "retrieved_ids": [
+        "20755f99b56d",
+        "566feda3f056",
+        "3f054fc8fb2e",
+        "9b45d68cb3cb",
+        "71cbb19d2b75"
+      ],
+      "used_ids": [
+        "566feda3f056",
+        "20755f99b56d"
+      ],
+      "sources": []
+    },
+    "elapsed": 7.330236196517944
+  }
+]
